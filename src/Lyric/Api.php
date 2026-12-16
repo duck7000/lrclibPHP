@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # lrclibPHP                                     ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -33,7 +35,7 @@ class Api
      * @param string $inputLyrics input censored lyrics text
      * @return string
      */
-    private function removeCensoring($inputLyrics): string
+    private function removeCensoring(string $inputLyrics): string
     {
         $replace = array(
             'f*ck' => 'fuck',
@@ -57,14 +59,20 @@ class Api
     /**
      * Get and process api call data
      * @param string $url api call url
-     * @return string|bool
+     * @return string|false
      */
-    public function exactMatchApiCall($url)
+    public function exactMatchApiCall(string $url): string|false
     {
         $data = $this->execRequest($url);
-        if (isset($data->plainLyrics) && $data->plainLyrics != '') {
+        if (
+            isset($data->plainLyrics)
+            && $data->plainLyrics != ''
+        ) {
             return $this->removeCensoring($data->plainLyrics);
-        } elseif (isset($data->instrumental) && $data->instrumental === true) {
+        } elseif (
+            isset($data->instrumental)
+            && $data->instrumental === true
+        ) {
             return 'Instrumental';
         }
         return false;
@@ -73,19 +81,28 @@ class Api
     /**
      * Get and process api search call data (if there is no exact match)
      * @param string $searchUrl api call search url
-     * @return string|bool
+     * @return string|false
      */
-    public function searchApiCall($searchUrl)
+    public function searchApiCall(string $searchUrl): string|false
     {
         $searchData = $this->execRequest($searchUrl);
-        if (is_array($searchData) && count($searchData) > 0) {
-            if (isset($searchData[0]->plainLyrics) && $searchData[0]->plainLyrics != '') {
+        if (
+            is_array($searchData)
+            && count($searchData) > 0
+        ) {
+            if (
+                isset($searchData[0]->plainLyrics)
+                && $searchData[0]->plainLyrics != ''
+            ) {
                 $pos = strrpos($searchData[0]->plainLyrics, ']');
                 if ($pos !== false) {
                     return $this->removeCensoring(trim(substr($searchData[0]->plainLyrics, $pos + 1)));
                 }
                 return $this->removeCensoring($searchData[0]->plainLyrics);
-            } elseif (isset($searchData[0]->instrumental) && $searchData[0]->instrumental === true) {
+            } elseif (
+                isset($searchData[0]->instrumental)
+                && $searchData[0]->instrumental === true
+            ) {
                 return 'Instrumental';
             }
         }
@@ -95,14 +112,17 @@ class Api
     /**
      * Execute request
      * @param string $url
-     * @return object|bool
+     * @return object|false
      * @throws exception
      */
-    public function execRequest($url)
+    public function execRequest(string $url): object|false
     {
         $request = new Request($url, $this->config);
         $request->sendRequest();
-        if (200 == $request->getStatus() || 307 == $request->getStatus()) {
+        if (
+            200 == $request->getStatus()
+            || 307 == $request->getStatus()
+        ) {
             return json_decode($request->getResponseBody());
         } elseif (404 == $request->getStatus()) {
             return false;

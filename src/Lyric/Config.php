@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # lrclibPHP                                     ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -21,20 +23,20 @@ class Config
      * Default userAgent to use in request, must be something that identifys program
      * @var string
      */
-    public $userAgent = 'programName V1.0 (www.example.com)';
+    public string $userAgent = 'programName V1.0 (www.example.com)';
     
     /**
      * Base API url
      * @var string
      */
-    public $baseApiUrl = 'https://lrclib.net/api';
+    public string $baseApiUrl = 'https://lrclib.net/api';
 
     /**
      * Uncensor lyric text in Title class fetchData()
      * @var bool
      * Default: true
      */
-    public $uncensor = true;
+    public bool $uncensor = true;
 
     /**
      * Include api search if exaxt api match fails in Title class fetchData()
@@ -43,13 +45,13 @@ class Config
      * @var bool
      * Default: true
      */
-    public $apiSearch = true;
+    public bool $apiSearch = true;
 
     /**
      * Throw Exception if something goes wrong with the api call
      * True: throws Exception, false: returns empty object
      * @var bool
      */
-    public $throwHttpExceptions = false;
+    public bool $throwHttpExceptions = false;
 
 }

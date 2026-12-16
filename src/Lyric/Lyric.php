@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # lrclibPHP                                     ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -32,20 +34,24 @@ class Lyric extends MdbBase
      * @param string $albumTitle release album title
      * @param string $trackLength track length (in seconds)
      * @note: $trackArtist and $trackName are mandatory, other parameters are optional
-     * @return string|bool
+     * @return string|false
      */
     public function getLyric(
         $trackArtist,
         $trackName,
         $albumTitle = '',
-        $trackLength = '')
+        $trackLength = ''
+    ): string|false
     {
         $trackArtist = trim($trackArtist);
         $trackName = trim($trackName);
         $albumTitle = trim($albumTitle);
         $trackLength = trim($trackLength);
         
-        if (!empty($trackArtist) && !empty($trackName)) {
+        if (
+            !empty($trackArtist)
+            && !empty($trackName)
+        ) {
             $url = $this->buildUrl($trackArtist, $trackName, "get");
             $urlPart = $this->buildUrlAdition($albumTitle, $trackLength);
             // First API call with all available parameters
@@ -77,7 +83,7 @@ class Lyric extends MdbBase
      * @param string $method e.g. get (for direct lookup), search (for search)
      * @return string
      */
-    private function buildUrl($trackArtist, $trackName, $method): string
+    private function buildUrl(string $trackArtist, string $trackName, string $method): string
     {
         $getUrl = $this->config->baseApiUrl;
         $getUrl .= '/';
@@ -95,7 +101,7 @@ class Lyric extends MdbBase
      * @param string $trackLength track length in seconds
      * @return string
      */
-    private function buildUrlAdition($albumTitle, $trackLength): string
+    private function buildUrlAdition(string $albumTitle, string $trackLength): string
     {
         $urlPart = '';
         if (!empty($albumTitle)) {
