@@ -37,7 +37,7 @@ Get the files with one of:
 * [Zip/Tar download]
 
 ### Requirements
-* PHP >= works from 8.3 - 8.5
+* PHP >= 8.3 or higher
 * PHP cURL extension
 * PHP json extension
 
